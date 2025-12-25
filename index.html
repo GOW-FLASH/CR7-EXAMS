@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبارات المشروعات العامة - 200 سؤال</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --correct-color: #27ae60;
+            --wrong-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .progress-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            max-width: 500px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary-color), #1abc9c);
+            width: 0.5%;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .stat-correct {
+            color: var(--correct-color);
+        }
+
+        .stat-wrong {
+            color: var(--wrong-color);
+        }
+
+        .question-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            background-color: #f9f9f9;
+            border-color: var(--secondary-color);
+        }
+
+        .option.selected {
+            border-color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .option.correct {
+            border-color: var(--correct-color);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        .option.wrong {
+            border-color: var(--wrong-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .option-letter {
+            background-color: #e0e0e0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .option.correct .option-letter {
+            background-color: var(--correct-color);
+            color: white;
+        }
+
+        .option.wrong .option-letter {
+            background-color: var(--wrong-color);
+            color: white;
+        }
+
+        .explanation-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            display: none;
+        }
+
+        .explanation-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explanation-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .correct-explanation {
+            border-right: 4px solid var(--correct-color);
+        }
+
+        .wrong-explanation {
+            border-right: 4px solid var(--wrong-color);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-success {
+            background-color: var(--correct-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .result-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            display: none;
+            margin-bottom: 30px;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .result-score {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--secondary-color);
+        }
+
+        .result-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .result-detail {
+            padding: 20px;
+            border-radius: var(--border-radius);
+            min-width: 150px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .result-correct {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--correct-color);
+        }
+
+        .result-wrong {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--wrong-color);
+        }
+
+        .result-percentage {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .result-message {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            background-color: #f9f9f9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* أحرف الخيارات */
+        .option-letter {
+            font-size: 1.1rem;
+        }
+
+        /* للأجهزة الصغيرة */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 14px 16px;
+                font-size: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .progress-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .progress-bar {
+                width: 100%;
+            }
+            
+            .result-details {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* تخصيص خاص لأسئلة الصح والخطأ */
+        .true-false-options {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .true-false-options .option {
+            flex: 1;
+            max-width: 200px;
+            justify-content: center;
+        }
+        
+        /* تخصيص لأسئلة الاختيار المتعدد */
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mcq-options .option {
+            justify-content: flex-start;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="cr7-logo">CR7 EXAMS</span> - اقتصاديات الخدمة العامة</h1>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <div class="stats">
+                    <span class="stat-correct" id="correct-count">0 صحيح</span>
+                    <span class="stat-wrong" id="wrong-count">0 خطأ</span>
+                </div>
+                <div id="current-question">سؤال 1 من 200</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="question-container" id="question-container">
+            <div class="question-number" id="question-number">السؤال رقم 1</div>
+            <div class="question-text" id="question-text"></div>
+            <div class="options-container" id="options-container">
+                <!-- سيتم ملء الخيارات هنا بواسطة JavaScript -->
+            </div>
+        </div>
+
+        <div class="explanation-container" id="explanation-container">
+            <div class="explanation-title">
+                <span>توضيح الإجابة</span>
+            </div>
+            <div class="explanation-text" id="explanation-text"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" id="prev-btn" disabled>
+                <span>السابق</span>
+            </button>
+            <button class="btn btn-primary" id="check-btn" disabled>
+                <span>تحقق من الإجابة</span>
+            </button>
+            <button class="btn btn-primary" id="next-btn">
+                <span>التالي</span>
+            </button>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <h2 class="result-title">نتيجة الاختبار</h2>
+            <div class="result-score" id="final-score">0%</div>
+            <div class="result-details">
+                <div class="result-detail result-correct">
+                    <div class="detail-label">الإجابات الصحيحة</div>
+                    <div class="detail-value" id="final-correct">0</div>
+                </div>
+                <div class="result-detail result-wrong">
+                    <div class="detail-label">الإجابات الخاطئة</div>
+                    <div class="detail-value" id="final-wrong">0</div>
+                </div>
+                <div class="result-detail result-percentage">
+                    <div class="detail-label">النسبة المئوية</div>
+                    <div class="detail-value" id="final-percentage">0%</div>
+                </div>
+            </div>
+            <div class="result-message" id="result-message"></div>
+            <button class="btn btn-success" id="restart-btn" style="margin-top: 25px;">
+                <span>إعادة الاختبار</span>
+            </button>
+        </div>
+
+        <footer>
+            <p>تم تصميم هذا الموقع لعرض 200 سؤال في اقتصاديات الخدمة العامة مع التصحيح الفوري والتعليل</p>
+            <p>جميع الأسئلة مأخوذة من ملف مراجعة الدكتور </p>
+        </footer>
+    </div>
+
+    <script>
+        // قاعدة البيانات الكاملة للأسئلة (200 سؤال)
+        const allQuestions = [
+            // الأسئلة 1-50 (الصح والخطأ)
+            {id: 1, text: "تستهدف السياسة التسعيرية دائماً تحقيق أقصى ربح مادي للمرفق العام.", type: "tf", correctAnswer: "خطأ", explanation: "تستهدف أهدافاً متعددة مثل ترشيد الاستهلاك، النمو الاقتصادي، والعدالة الاجتماعية."},
+            {id: 2, text: "يمكن للسعر العام أن يؤثر على قرارات الاستثمار في القطاع الخاص.", type: "tf", correctAnswer: "صح", explanation: "لأنه يؤثر على تكاليف المدخلات والإنتاج في القطاعات المستخدمة للمرافق."},
+            {id: 3, text: "التمييز في السعر بين المناطق يعتبر أداة لتحقيق إعانات ذاتية متداخلة بين المنتفعين.", type: "tf", correctAnswer: "صح", explanation: "يدفع البعض سعراً أعلى لدعم مناطق أخرى تحقيقاً لأهداف اجتماعية."},
+            {id: 4, text: "يفضل إتاحة الخدمة مجاناً إذا كانت التكلفة الحدية مرتفعة جداً.", type: "tf", correctAnswer: "خطأ", explanation: "يفضل المجانية إذا كانت التكلفة الحدية تساوي صفراً أو قريبة منه."},
+            {id: 5, text: "إذا كان الطلب على الخدمة مرناً، فإن تقاضي سعر يحد من تبديد الموارد.", type: "tf", correctAnswer: "صح", explanation: "السعر يقلل الإسراف في الاستهلاك المرن."},
+            {id: 6, text: "التمويل بالضرائب العامة يتوافق مع العدالة الاجتماعية أكثر من الرسوم الموحدة.", type: "tf", correctAnswer: "صح", explanation: "لأن عبء الضرائب تصاعدي (يتحمله القادرون) بينما الرسوم قد ترهق الفقراء."},
+            {id: 7, text: "تكلفة تحصيل السعر لا تؤثر في قرار الدولة بتسعير الخدمة أو جعلها مجانية.", type: "tf", correctAnswer: "خطأ", explanation: "إذا كانت تكلفة التحصيل مرتفعة، يفضل تقديم الخدمة مجاناً."},
+            {id: 8, text: "ارتفاع الكفاءة الإنتاجية للمرفق يسمح بزيادة الأجور وتخفيض الأسعار في آن واحد.", type: "tf", correctAnswer: "صح", explanation: "لأن الكفاءة تعني تحقيق نفس المخرجات بتكلفة أقل."},
+            {id: 9, text: "العجز المالي في بداية إنشاء المرفق العام يعتبر دائماً دليلاً على الفشل.", type: "tf", correctAnswer: "خطأ", explanation: "قد يكون مبرراً لأن المرفق في مراحل نموه الأولى وتكاليفه متناقصة."},
+            {id: 10, text: "العجز المقصود ينتج عن زيادة طاقة المرفق عن حاجة السوق بسبب سوء التقدير.", type: "tf", correctAnswer: "خطأ", explanation: "هذا تعريف 'العجز غير المقصود'، أما المقصود فهو لأهداف اجتماعية."},
+            {id: 11, text: "تقديم الإعانات الحكومية المستمرة للمرافق يخلق حافزاً للاهتمام بالكفاءة الإدارية.", type: "tf", correctAnswer: "خطأ", explanation: "يخلق حافزاً لعدم الاهتمام بالكفاءة والاعتماد على الدولة."},
+            {id: 12, text: "يتحقق 'التعادل' في المرفق عندما يتبع سياسة تسعير تغطي التكلفة الكلية وعائد رأس المال.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 13, text: "في حالة الاحتكار، يمكن للمرفق تحقيق فائض مالي بفرض سعر موحد يساوي التكلفة الحدية.", type: "tf", correctAnswer: "خطأ", explanation: "يحقق الفائض بفرض سعر 'أعلى' من التكلفة الحدية والمتوسطة."},
+            {id: 14, text: "التسعير بهدف 'أقصى ربح' يتطلب أن يتعادل الإيراد الحدي مع التكلفة الحدية.", type: "tf", correctAnswer: "صح", explanation: "هذه قاعدة تعظيم الربح في الاقتصاد."},
+            {id: 15, text: "في المنافسة الكاملة، يستطيع المنتج تحديد السعر الذي يحقق له أقصى ربح.", type: "tf", correctAnswer: "خطأ", explanation: "المنتج 'مُتلقي للسعر' في المنافسة الكاملة ولا يحدده."},
+            {id: 16, text: "التسعير بمبدأ أقصى ربح في المشروعات العامة يؤدي لتخصيص كفء للموارد.", type: "tf", correctAnswer: "خطأ", explanation: "يؤدي لاختلال في التخصيص لأنه يبتعد عن شرط (السعر = التكلفة الحدية)."},
+            {id: 17, text: "تسعير المنتجات الوسيطة (المدخلات) بأقصى ربح يضعف القدرة التنافسية للصناعات الوطنية.", type: "tf", correctAnswer: "صح", explanation: "لأنه يرفع تكاليف الإنتاج في الصناعات التي تستخدم هذه المدخلات."},
+            {id: 18, text: "مبدأ 'سعر التعادل' يعني بيع الوحدة بسعر يساوي التكلفة المتوسطة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 19, text: "يضمن مبدأ 'سعر التعادل' توفير أرصدة مالية ضخمة للتوسع في المستقبل.", type: "tf", correctAnswer: "خطأ", explanation: "في صورته التقليدية لا يوفر فوائض، مما يحد من القدرة على التوسع."},
+            {id: 20, text: "استخدام 'سعر التعادل' في نشاط تنافسي قد يؤدي لانسحاب القطاع الخاص.", type: "tf", correctAnswer: "صح", explanation: "لأن المشروع العام قد يبيع بسعر منخفض لا يستطيع القطاع الخاص منافسته."},
+            {id: 21, text: "يمكن تطوير مبدأ سعر التعادل ليشمل تكاليف الإحلال والتجديد ضمن التكلفة الكلية.", type: "tf", correctAnswer: "صح", explanation: "كما حدث في الولايات المتحدة لضمان استمرار المرفق."},
+            {id: 22, text: "التسعير الحدي (P=MC) يحقق دائماً أرباحاً للمرفق الذي يعمل في ظروف تناقص التكاليف.", type: "tf", correctAnswer: "خطأ", explanation: "يحقق خسائر لأن التكلفة المتوسطة تكون أعلى من الحدية."},
+            {id: 23, text: "في الأجل القصير، يستطيع المنتج تغيير جميع عناصر الإنتاج.", type: "tf", correctAnswer: "خطأ", explanation: "يغير العناصر المتغيرة فقط، أما الثابتة فلا تتغير."},
+            {id: 24, text: "التسعير الحدي يعتبر شرطاً كافياً لتحقيق الرفاهية الاقتصادية.", type: "tf", correctAnswer: "خطأ", explanation: "شرط ضروري ولكنه ليس كافياً (يتطلب شروطاً أخرى مثل عدالة التوزيع)."},
+            {id: 25, text: "يجب أن يتضمن السعر الحدي 'التكلفة الخارجية' (مثل التلوث) لتحقيق الكفاءة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 26, text: "إذا كانت صافي المنفعة الخارجية موجبة، يجب تخفيض سعر الخدمة عن التكلفة الخاصة.", type: "tf", correctAnswer: "صح", explanation: "لزيادة الاستهلاك وتعظيم الرفاهية الاجتماعية."},
+            {id: 27, text: "تغطية خسائر التسعير الحدي من الضرائب قد تؤدي لإعادة توزيع الدخل لصالح الفقراء.", type: "tf", correctAnswer: "صح", explanation: "إذا كان النظام الضريبي والمستفيدين من الخدمة يدعمون ذلك."},
+            {id: 28, text: "التسعير المزدوج يتكون من جزء ثابت وجزء متغير حسب حجم الاستهلاك.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 29, text: "الجزء المتغير في التسعير المزدوج يحدد عادة بما يساوي التكلفة المتوسطة.", type: "tf", correctAnswer: "خطأ", explanation: "يحدد بما يساوي التكلفة الحدية لتحقيق الكفاءة."},
+            {id: 30, text: "التمييز السعري من الدرجة الأولى يتيح للمحتكر الاستيلاء على كل فائض المستهلك.", type: "tf", correctAnswer: "صح", explanation: "ببيع كل وحدة بأعلى سعر يقبله المستهلك."},
+            {id: 31, text: "التمييز السعري من الدرجة الثانية يعتمد على تقسيم الأسواق حسب المرونة.", type: "tf", correctAnswer: "خطأ", explanation: "يعتمد على 'الكميات' (شرائح الاستهلاك)."},
+            {id: 32, text: "يستخدم التمييز السعري في الكهرباء والهاتف لترشيد الاستهلاك في أوقات الذروة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 33, text: "تعاني المشروعات العامة من وضوح تام في الصلاحيات بين الإدارة والجهات الرقابية.", type: "tf", correctAnswer: "خطأ", explanation: "تعاني من عدم الوضوح وتداخل الصلاحيات."},
+            {id: 34, text: "بعض المشروعات العامة تخضع لتدخلات مفرطة تشل حركتها الإدارية.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 35, text: "الصحافة تمتلك معلومات دقيقة وكافية لتقييم أداء المشروعات العامة.", type: "tf", correctAnswer: "خطأ", explanation: "ليس لديها مصادر كافية للمعلومات الموثوقة."},
+            {id: 36, text: "تقاس فعالية الرقابة بمدى قدرتها على توجيه المشروعات لتحقيق أهدافها.", type: "tf", correctAnswer: "صح", explanation: "وليس مجرد تصيد الأخطاء."},
+            {id: 37, text: "اختيار القيادات الإدارية للمشروعات العامة يتم حالياً عبر لجان متخصصة.", type: "tf", correctAnswer: "خطأ", explanation: "يتم بالاجتهاد الشخصي ودائرة المعرفة."},
+            {id: 38, text: "يفضل الشباب العمل في 'الإدارة العامة' (الوزارات) بسبب صعوبة العمل فيها.", type: "tf", correctAnswer: "خطأ", explanation: "بسبب السلطة والنفوذ وسهولة العمل."},
+            {id: 39, text: "تعبئة الكوادر الوطنية لقيادة المشروعات العامة ضرورة استراتيجية للتنمية.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 40, text: "يمكن الاعتماد على القيادات الأجنبية لإدارة المشروعات الاستراتيجية إلى الأبد.", type: "tf", correctAnswer: "خطأ", explanation: "يجب توطين القيادات لأنها تتطلب مواقف وطنية."},
+            {id: 41, text: "الاحتكار الطبيعي ينشأ بسبب تشريعات قانونية تمنع المنافسة.", type: "tf", correctAnswer: "خطأ", explanation: "ينشأ بسبب ظروف الصناعة (تزايد غلة الحجم)."},
+            {id: 42, text: "في ظل تزايد غلة الحجم، تكون التكلفة الحدية أقل من التكلفة المتوسطة.", type: "tf", correctAnswer: "صح", explanation: "+ [الشكل 5 ص 19]."},
+            {id: 43, text: "يتميز الطلب على خدمات المرافق العامة بالثبات والاستقرار طوال الوقت.", type: "tf", correctAnswer: "خطأ", explanation: "يتميز بالتقلب الشديد (موسمي/يومي)."},
+            {id: 44, text: "وجود طاقات إنتاجية فائضة في المرافق العامة يعتبر هدراً غير مبرر في جميع الأحوال.", type: "tf", correctAnswer: "خطأ", explanation: "مبرر لمواجهة فترات الذروة."},
+            {id: 45, text: "'التحميل الشامل' في التسعير يتضمن تحميل السعر بنصيب الوحدة من التكاليف الثابتة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 46, text: "التكاليف المشتركة تسهل عملية حساب تكلفة الوحدة بدقة.", type: "tf", correctAnswer: "خطأ", explanation: "تجعل الحساب صعباً لاستحالة فصل التكاليف."},
+            {id: 47, text: "يهدف المشروع العام 'الاستثماري' في الدول الرأسمالية لتحقيق أقصى ربح.", type: "tf", correctAnswer: "خطأ", explanation: "يهدف لأغراض التنمية والخدمة العامة، والربح هدف ثانوي."},
+            {id: 48, text: "انخفاض أرباح المشروعات العامة التجارية في المنطقة يرجع جزئياً لنقص الكفاءة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 49, text: "القيادة الإدارية للمشروع العام تتطلب القدرة على اتخاذ القرار وتحمل المسؤولية.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 50, text: "نظام الحوافز الحالي في المشروعات العامة يربط المكافأة بالنتائج بفعالية.", type: "tf", correctAnswer: "خطأ", explanation: "يفتقر للفعالية ويعتمد على الوظيفة والأقدمية."},
+            
+            // الأسئلة 51-100 (اختيار متعدد)
+            {id: 51, text: "وفقاً للاتجاه الثاني، يعرف 'لوبادير' المرفق العام بأنه:", type: "mcq", options: ["أ) نشاط تقوم به شركات خاصة فقط.", "ب) كل مشروع تقوم به هيئة عامة ويهدف لسد حاجات ذات نفع عام.", "ج) مشروع يهدف للربح السريع.", "د) مشروع للتصدير فقط."], correctAnswer: "ب", explanation: "الاتجاه الثاني يركز على الهدف النفعي للمرفق بغض النظر عن الجهة المشغلة."},
+            {id: 52, text: "الفرق الجوهري بين 'المشروع العام' و'المرفق العام الإداري' هو:", type: "mcq", options: ["أ) المرفق الإداري يهدف للربح.", "ب) المشروع العام يُدار باعتبارات اقتصادية (تجارية).", "ج) المشروع العام لا تملكه الدولة.", "د) المرفق الإداري يمول ذاتياً."], correctAnswer: "ب", explanation: "المشروع العام يدار بعقلية اقتصادية تجارية بينما المرفق الإداري يدار باعتبارات تنظيمية."},
+            {id: 53, text: "المنتجات التي تتسم بخاصية 'الاستهلاك المشترك' (عدم التنافس) وعدم القدرة على الاستبعاد تسمى:", type: "mcq", options: ["أ) منتجات خاصة.", "ب) منتجات عامة اجتماعية (صافية).", "ج) منتجات جديرة بالإشباع.", "د) سلع كمالية."], correctAnswer: "ب", explanation: "المنتجات العامة الصافية تتميز بعدم التنافس وعدم القدرة على الاستبعاد."},
+            {id: 54, text: "عندما تكون 'المنفعة الحدية الاجتماعية' أكبر من 'المنفعة الحدية الخاصة'، فهذا يدل على وجود:", type: "mcq", options: ["أ) آثار خارجية موجبة (منافع).", "ب) آثار خارجية سالبة (تكاليف).", "ج) احتكار تام.", "د) توازن في السوق."], correctAnswer: "أ", explanation: "وجود منافع خارجية يعني أن المجتمع يحصل على منفعة أكبر من المنفعة الخاصة."},
+            {id: 55, text: "لتحقيق الكفاءة في حالة وجود منافع خارجية، يجب أن تتدخل الدولة لـ:", type: "mcq", options: ["أ) تقليل الإنتاج.", "ب) زيادة الإنتاج (من ك1 إلى ك2).", "ج) فرض ضرائب.", "د) إغلاق المشروع."], correctAnswer: "ب", explanation: "في حالة المنافع الخارجية، يكون الإنتاج الأمثل أكبر مما ينتجه السوق الخاص."},
+            {id: 56, text: "'عدم القدرة على الاستبعاد' تعني أنه:", type: "mcq", options: ["أ) يمكن منع غير الدافعين من الخدمة.", "ب) يستحيل منع الأفراد من الاستفادة من الخدمة (مثل الأمن).", "ج) الخدمة حصرية للأغنياء.", "د) الخدمة تباع في السوبر ماركت."], correctAnswer: "ب", explanation: "عدم القدرة على الاستبعاد يعني صعوبة أو استحالة منع غير الدافعين من الاستفادة."},
+            {id: 57, text: "المفهوم 'الاقتصادي' للصناعة يختلف عن مفهوم الأعمال، حيث يشترط الاقتصاديون:", type: "mcq", options: ["أ) أن تنتج المصانع نفس السلعة فقط.", "ب) أن تكون المنتجات متجانسة اقتصادياً (مرونة إحلال كبيرة).", "ج) أن تكون المصانع في منطقة واحدة.", "د) أن يكون المالك شخصاً واحداً."], correctAnswer: "ب", explanation: "التعريف الاقتصادي للصناعة يركز على قابلية المنتجات للاستبدال (مرونة الإحلال)."},
+            {id: 58, text: "أحد أسباب وجود 'طاقات إنتاجية فائضة' في المرافق العامة هو:", type: "mcq", options: ["أ) سوء التخطيط دائماً.", "ب) تذبذب الطلب والحاجة لتلبية 'فترة الذروة'.", "ج) قلة رأس المال.", "د) صغر حجم المشروع."], correctAnswer: "ب", explanation: "المرافق العامة تحتفظ بطاقات فائضة لمواجهة فترات الذروة في الطلب."},
+            {id: 59, text: "تقاس ظاهرة 'غلة الحجم' (Economies of Scale) بمعامل:", type: "mcq", options: ["أ) مرونة الطلب.", "ب) مرونة العرض.", "ج) مرونة النفقات الكلية.", "د) معامل جيني."], correctAnswer: "ج", explanation: "معامل مرونة النفقات الكلية يقيس مدى استجابة التكاليف للتغير في حجم الإنتاج."},
+            {id: 60, text: "الاحتكار الطبيعي يحدث عندما:", type: "mcq", options: ["أ) تتدخل الدولة لمنع المنافسة.", "ب) توجد ظاهرة 'تزايد غلة الحجم' (تناقص التكاليف) تجعل وجود منتج واحد أكثر كفاءة.", "ج) تتفق الشركات على تقسيم السوق.", "د) يرتفع الطلب جداً."], correctAnswer: "ب", explanation: "الاحتكار الطبيعي ينشأ من ظروف السوق وليس من تشريعات."},
+            {id: 61, text: "عندما يكون الاحتكار الطبيعي 'عبئاً على الرفاهية'، فإنه يقوم بـ:", type: "mcq", options: ["أ) خفض الأسعار.", "ب) المغالاة في السعر أو تقديم جودة منخفضة.", "ج) زيادة الإنتاج لأقصى حد.", "د) توزيع أرباح على الشعب."], correctAnswer: "ب", explanation: "الاحتكار قد يستغل موقعه لرفع الأسعار أو خفض الجودة."},
+            {id: 62, text: "يمكن للدولة تقييد الاحتكار الطبيعي من خلال:", type: "mcq", options: ["أ) إنشاء لجان شبه قضائية لتحديد الأسعار.", "ب) بيع المشروع للقطاع الخاص دون رقابة.", "ج) تشجيع الاحتكار.", "د) منع الاستيراد."], correctAnswer: "أ", explanation: "اللجان شبه القضائية تتدخل لمراقبة أسعار وجودة خدمات الاحتكار الطبيعي."},
+            {id: 63, text: "إذا كانت 'المرونة الدخلية' للطلب على الخدمة أقل من الواحد الصحيح (سلعة ضرورية)، فإن فرض رسوم عليها يكون:", type: "mcq", options: ["أ) عادلاً اجتماعياً.", "ب) عبئاً تنازلياً (يضر الفقراء أكثر).", "ج) عبئاً تصاعدياً (يضر الأغنياء أكثر).", "د) لا تأثير له."], correctAnswer: "ب", explanation: "السلع الضرورية يشكل إنفاقها نسبة أكبر من دخل الفقراء."},
+            {id: 64, text: "يتم تعريف 'العجز المالي المقصود' في المرافق العامة بأنه:", type: "mcq", options: ["أ) عجز ناتج عن انخفاض الطلب فجأة.", "ب) عجز ناتج عن سياسة الدولة لتوفير خدمة بسعر منخفض ودعمها.", "ج) سرقة أموال المرفق.", "د) فشل إداري غير متوقع."], correctAnswer: "ب", explanation: "العجز المقصود هو سياسة لتحقيق أهداف اجتماعية."},
+            {id: 65, text: "يحقق المرفق العام 'التعادل' (Break-even) عندما:", type: "mcq", options: ["أ) يبيع بسعر التكلفة الحدية.", "ب) يبيع بسعر التكلفة المتوسطة.", "ج) يبيع بأقصى سعر ممكن.", "د) يوزع الخدمة مجاناً."], correctAnswer: "ب", explanation: "سعر التعادل يساوي متوسط التكلفة الكلية."},
+            {id: 66, text: "في الشكل البياني (سوق المنافسة الكاملة)، المنتج 'متلقي للسعر' (Price Taker)، وبالتالي يكون منحنى طلبه:", type: "mcq", options: ["أ) خطاً مستقيماً أفقياً (لا نهائي المرونة).", "ب) خطاً مائلاً لأسفل.", "ج) خطاً عمودياً.", "د) منحنى متذبذباً."], correctAnswer: "أ", explanation: "في المنافسة الكاملة، المنتج لا يؤثر على السوق السائد."},
+            {id: 67, text: "الانتقاد الرئيسي لتطبيق مبدأ 'أقصى ربح' في المشروعات العامة هو:", type: "mcq", options: ["أ) أنه يؤدي لزيادة الرفاهية.", "ب) تعارضه مع الالتزامات العامة وتحقيقه لتخصيص غير كفء للموارد.", "ج) أنه يقلل الأسعار جداً.", "د) أنه يزيد الصادرات."], correctAnswer: "ب", explanation: "تعظيم الربح يتعارض مع الأهداف الاجتماعية والكفاءة الاقتصادية."},
+            {id: 68, text: "قد يكون مبدأ 'أقصى ربح' مقبولاً في حالة واحدة استثنائية وهي:", type: "mcq", options: ["أ) السلع الغذائية الأساسية.", "ب) السلع التي تتسم بـ 'الإفراط في الاستهلاك' لترشيدها.", "ج) خدمات التعليم.", "د) خدمات الصحة."], correctAnswer: "ب", explanation: "في حالات الإفراط في الاستهلاك، قد يستخدم السعر المرتفع كأداة ترشيد."},
+            {id: 69, text: "يعاب على مبدأ 'سعر التعادل' (التكلفة المتوسطة) أنه:", type: "mcq", options: ["أ) يحقق أرباحاً احتكارية.", "ب) لا يوفر فائضاً للتوسع والإحلال (في صورته التقليدية).", "ج) يجعل الخدمة غالية جداً.", "د) يمنع الفقراء من الخدمة."], correctAnswer: "ب", explanation: "سعر التعادل التقليدي لا يوفر احتياطيات للتطوير."},
+            {id: 70, text: "لكي يحقق 'التسعير الحدي' (Marginal Cost Pricing) التخصيص الأمثل، يجب أن يتضمن السعر:", type: "mcq", options: ["أ) التكاليف الخاصة فقط.", "ب) التكاليف الاجتماعية (الآثار الخارجية) أيضاً.", "ج) أرباح المحتكر.", "د) الضرائب الجمركية."], correctAnswer: "ب", explanation: "لتحقيق الكفاءة الاجتماعية يجب تضمين جميع التكاليف الاجتماعية."},
+            {id: 71, text: "إذا كانت هناك 'وفورات خارجية موجبة' (منافع) للمشروع، فإن السعر الحدي يجب أن:", type: "mcq", options: ["أ) يزيد عن التكلفة الحدية الخاصة.", "ب) ينخفض (يُخصم منه قيمة المنفعة الخارجية).", "ج) يبقى كما هو.", "د) يتضاعف."], correctAnswer: "ب", explanation: "المنافع الخارجية تبرر تخفيض السعر لزيادة الاستهلاك."},
+            {id: 72, text: "في حالة 'تناقص التكاليف' (تزايد غلة الحجم)، فإن منحنى التكلفة الحدية يقع:", type: "mcq", options: ["أ) فوق منحنى التكلفة المتوسطة.", "ب) تحت منحنى التكلفة المتوسطة.", "ج) منطبقاً عليه.", "د) عمودياً عليه."], correctAnswer: "ب", explanation: "في تناقص التكاليف، تكون التكلفة الحدية أقل من المتوسطة."},
+            {id: 73, text: "تغطية عجز المرافق العامة (الناتج عن التسعير الحدي) من الضرائب قد يؤدي إلى:", type: "mcq", options: ["أ) إعادة توزيع الدخل (قد يكون إيجابياً أو سلبياً).", "ب) إلغاء الضرائب.", "ج) زيادة أرباح الشركات الخاصة.", "د) إغلاق البنوك."], correctAnswer: "أ", explanation: "اعتماداً على النظام الضريبي، قد يعاد توزيع الدخل."},
+            {id: 74, text: "'التسعير المزدوج' (Dual Pricing) يتكون من جزء ثابت وجزء متغير، الجزء المتغير يهدف لـ:", type: "mcq", options: ["أ) تغطية العجز.", "ب) تحقيق الكفاءة الاقتصادية (مساواة التكلفة الحدية).", "ج) دفع رواتب الموظفين.", "د) تحقيق الربح الاحتكاري."], correctAnswer: "ب", explanation: "الجزء المتغير يحقق الكفاءة، والثابت يحقق التوازن المالي."},
+            {id: 75, text: "التمييز السعري من 'الدرجة الثانية' يعتمد على:", type: "mcq", options: ["أ) القدرة على الدفع.", "ب) الكميات المستهلكة (الشرائح).", "ج) الموقع الجغرافي.", "د) نوع الجنس."], correctAnswer: "ب", explanation: "الدرجة الثانية تعتمد على شرائح الاستهلاك المختلفة."},
+            {id: 76, text: "يتم استخدام التمييز السعري في شركات الكهرباء والهاتف غالباً لـ:", type: "mcq", options: ["أ) تعظيم الأرباح فقط.", "ب) ترشيد الاستهلاك في أوقات الذروة.", "ج) القضاء على المنافسين.", "د) منع التكنولوجيا."], correctAnswer: "ب", explanation: "رفع الأسعار في أوقات الذروة يشجع على ترشيد الاستهلاك."},
+            {id: 77, text: "من مشاكل 'الرقابة' على المشروعات العامة:", type: "mcq", options: ["أ) أنها موحدة على جميع المشروعات.", "ب) تفاوتها الشديد (بين التدخل المفرط والغياب التام).", "ج) أنها تتم بواسطة الحاسب الآلي فقط.", "د) أنها صارمة جداً دائماً."], correctAnswer: "ب", explanation: "عدم الاتساق في الرقابة مشكلة رئيسية."},
+            {id: 78, text: "تعاني أجهزة 'دواوين المحاسبة' والرقابة المركزية أحياناً من:", type: "mcq", options: ["أ) نقص المعلومات والقدرة على فهم طبيعة المشروعات.", "ب) الفساد المالي.", "ج) كثرة الموظفين.", "د) التدخل الأجنبي."], correctAnswer: "أ", explanation: "نقص الخبرة المتخصصة مشكلة في الأجهزة الرقابية."},
+            {id: 79, text: "أحد أسباب 'هجرة الكفاءات' من المشروعات العامة هو:", type: "mcq", options: ["أ) الرواتب المرتفعة جداً.", "ب) نظام الحوافز غير الفعال (لا يربط الأجر بالنتائج).", "ج) العمل المريح.", "د) كثرة التدريب."], correctAnswer: "ب", explanation: "غياب الربط بين الأداء والمكافأة يدفع الكفاءات للهجرة."},
+            {id: 80, text: "الدور الاستراتيجي للمشروعات العامة يتطلب قيادات تتسم بـ:", type: "mcq", options: ["أ) الطاعة العمياء.", "ب) القدرة على اتخاذ الموقف والمبادرة وتحمل المسؤولية.", "ج) الخوف من اتخاذ القرار.", "د) التركيز على العمل الروتيني."], correctAnswer: "ب", explanation: "القيادة الاستراتيجية تتطلب الشجاعة والمبادرة."},
+            
+            // الأسئلة 81-100 (صح وخطأ - الدفعة الثانية)
+            {id: 81, text: "وفقاً للاتجاه الثالث، ينشأ المرفق العام لمجرد وجود حاجة عامة مؤكدة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 82, text: "المنتجات 'الجديرة بالإشباع' (Merit Goods) لا تخضع لمبدأ الاستبعاد.", type: "tf", correctAnswer: "خطأ", explanation: "تخضع لمبدأ الاستبعاد (مثل التعليم الخاص والصحة)."},
+            {id: 83, text: "وجود المنافع الخارجية يجعل اقتصاد السوق قادراً على تحقيق التخصيص الأمثل للموارد.", type: "tf", correctAnswer: "خطأ", explanation: "يجعله عاجزاً (يفشل السوق)."},
+            {id: 84, text: "المنفعة الحدية الاجتماعية هي مجموع المنفعة الخاصة + المنفعة الخارجية.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 85, text: "في حالة السلع العامة (الاجتماعية)، زيادة استهلاك فرد لا تؤثر على استهلاك الآخرين.", type: "tf", correctAnswer: "صح", explanation: "خاصية عدم التنافس."},
+            {id: 86, text: "ارتفاع الكثافة الرأسمالية في المرافق العامة يجعل القطاع الخاص يقبل عليها بشدة.", type: "tf", correctAnswer: "خطأ", explanation: "يجعل القطاع الخاص يحجم عنها لارتفاع المخاطرة."},
+            {id: 87, text: "'الاحتكار الطبيعي' هو وضع مصطنع تخلقه الدولة بتشريعات قانونية.", type: "tf", correctAnswer: "خطأ", explanation: "هو وضع تفرضه ظروف الصناعة (تزايد غلة الحجم)."},
+            {id: 88, text: "يمكن تبرير 'العجز المالي' للمرفق العام إذا كان النفع الاجتماعي أكبر من تكلفة العجز.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 89, text: "مبدأ التسعير بـ 'التكلفة المتوسطة' يؤدي دائماً إلى خسائر مالية.", type: "tf", correctAnswer: "خطأ", explanation: "يؤدي إلى 'التعادل' (تغطية التكاليف)."},
+            {id: 90, text: "في سوق المنافسة الكاملة، يتساوى السعر مع الإيراد الحدي (P = MR).", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 91, text: "تطبيق مبدأ 'أقصى ربح' في المشروعات العامة قد يؤدي لرفع الأسعار والإضرار بمحدودي الدخل.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 92, text: "التسعير 'الحدي' في ظل تناقص التكاليف يحقق أرباحاً للمشروع.", type: "tf", correctAnswer: "خطأ", explanation: "يحقق خسائر (لأن السعر < التكلفة المتوسطة)."},
+            {id: 93, text: "التسعير المزدوج يعتبر حلاً وسطاً بين الكفاءة الاقتصادية والتوازن المالي.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 94, text: "التمييز السعري من 'الدرجة الثالثة' لا يتطلب اختلاف مرونة الطلب بين الأسواق.", type: "tf", correctAnswer: "خطأ", explanation: "يتطلب اختلاف المرونة لنجاحه."},
+            {id: 95, text: "تعاني المشروعات العامة من وضوح شديد في الصلاحيات بين الإدارة والجهات الرقابية.", type: "tf", correctAnswer: "خطأ", explanation: "تعاني من عدم الوضوح وتداخل الاختصاصات."},
+            {id: 96, text: "الصحافة تمتلك مصادر معلومات كافية لتقييم أداء المشروعات العامة بدقة.", type: "tf", correctAnswer: "خطأ", explanation: "تفتقر للمعلومات الموثوقة."},
+            {id: 97, text: "يتم اختيار القيادات الإدارية للمشروعات العامة حالياً عن طريق لجان اختيار متخصصة.", type: "tf", correctAnswer: "خطأ", explanation: "لا توجد لجان متخصصة، بل اجتهادات شخصية."},
+            {id: 98, text: "نظام الحوافز في المشروعات العامة يربط بفعالية بين المكافأة والجهد.", type: "tf", correctAnswer: "خطأ", explanation: "يفتقر للفعالية ويعتمد على الأقدمية."},
+            {id: 99, text: "الاعتماد على الكوادر الأجنبية في إدارة المشروعات الاستراتيجية يعتبر حلاً مستداماً.", type: "tf", correctAnswer: "خطأ", explanation: "يجب تعبئة الكوادر الوطنية لأنها ضرورة استراتيجية."},
+            {id: 100, text: "يمكن للمشروعات العامة أن تعمل بكفاءة حتى في ظل غياب الرقابة الفعالة.", type: "tf", correctAnswer: "خطأ", explanation: "غياب الرقابة يؤدي للانحراف عن الأهداف وتراجع الكفاءة."},
+            
+            // الأسئلة 101-150
+            {id: 101, text: "في الشكل البياني رقم (1) الخاص بالآثار الخارجية، يتحقق التخصيص الأمثل للموارد (الكفاءة) عندما:", type: "mcq", options: ["أ) تتعادل المنفعة الحدية الخاصة مع التكلفة الحدية الخاصة.", "ب) تتعادل المنفعة الحدية الاجتماعية مع التكلفة الحدية الاجتماعية.", "ج) يكون السعر مساوياً للصفر.", "د) يتوقف الإنتاج تماماً."], correctAnswer: "ب", explanation: "الكفاءة الاجتماعية تتحقق عند مساواة المنفعة الاجتماعية بالتكلفة الاجتماعية."},
+            {id: 102, text: "المسافة الرأسية بين منحنى المنفعة الحدية الخاصة ومنحنى المنفعة الحدية الاجتماعية تمثل:", type: "mcq", options: ["أ) قيمة الضريبة.", "ب) قيمة المنفعة الخارجية للوحدة (الإعانة التصحيحية).", "ج) التكلفة الثابتة.", "د) خسارة المشروع."], correctAnswer: "ب", explanation: "الفرق بين المنحنيين يمثل قيمة المنفعة الخارجية."},
+            {id: 103, text: "إذا كانت التكلفة الحدية (MC) أقل من التكلفة المتوسطة (AC)، فإن التكلفة المتوسطة تكون:", type: "mcq", options: ["أ) متزايدة.", "ب) ثابتة.", "ج) متناقصة.", "د) مساوية للصفر."], correctAnswer: "ج", explanation: "عندما تكون MC < AC، فإن AC تتناقص مع زيادة الإنتاج."},
+            {id: 104, text: "'معامل مرونة النفقات الكلية' الذي يعادل (التكلفة الحدية ÷ التكلفة المتوسطة) يستخدم لقياس:", type: "mcq", options: ["أ) درجة الاحتكار.", "ب) ظاهرة غلة الحجم.", "ج) جودة المنتج.", "د) عدد العمال."], correctAnswer: "ب", explanation: "يستخدم هذا المعامل لقياس وفورات الحجم."},
+            {id: 105, text: "يرى الاتجاه الرابع أن المرافق العامة تتميز بأنها:", type: "mcq", options: ["أ) كثيفة العمالة.", "ب) كثيفة رأس المال وتخضع للاحتكار الطبيعي.", "ج) لا تخضع لرقابة الدولة.", "د) صغيرة الحجم."], correctAnswer: "ب", explanation: "الاتجاه الرابع يربط بين المرافق العامة والاحتياجات الرأسمالية والاحتكار الطبيعي."},
+            {id: 106, text: "السبب الرئيسي لتدخل الدولة في 'الاحتكار الطبيعي' هو:", type: "mcq", options: ["أ) حماية المحتكر من الخسارة.", "ب) ضمان تحقيق المحتكر لأقصى ربح.", "ج) حماية الرفاهية العامة من المغالاة في الأسعار أو خفض الجودة.", "د) منع التصدير."], correctAnswer: "ج", explanation: "الدولة تتدخل لمنع استغلال المستهلكين."},
+            {id: 107, text: "'التحميل الشامل' في طريقة تسعير التكلفة المتوسطة يعني أن السعر يشمل:", type: "mcq", options: ["أ) التكاليف المتغيرة فقط.", "ب) التكاليف المتغيرة + نصيب الوحدة من التكاليف الثابتة.", "ج) التكاليف الثابتة فقط.", "د) أجور العمال فقط."], correctAnswer: "ب", explanation: "التحميل الشامل يعني توزيع كل التكاليف على الوحدات المنتجة."},
+            {id: 108, text: "في حالة 'التحميل الجزئي'، يتم تحديد السعر بناءً على:", type: "mcq", options: ["أ) التكلفة الكلية.", "ب) التكلفة المتوسطة المتغيرة فقط (أو مع جزء بسيط من الثابتة).", "ج) سعر السوق السوداء.", "د) التكلفة الحدية."], correctAnswer: "ب", explanation: "التحميل الجزئي يغطي التكاليف المتغيرة وجزءاً من الثابتة."},
+            {id: 109, text: "العيب القاتل لتسعير الخدمة بـ 'التحميل الجزئي' هو:", type: "mcq", options: ["أ) أنه يغطي كل التكاليف.", "ب) لا يوفر أرصدة لعمليات التجديد والإحلال (يهدد استمرار المرفق).", "ج) يحقق أرباحاً ضخمة.", "د) يمنع الفقراء من الخدمة."], correctAnswer: "ب", explanation: "عدم تغطية تكاليف الإحلال يهدد استدامة المرفق."},
+            {id: 110, text: "ظاهرة 'التكاليف المشتركة' (Joint Costs) تظهر عندما:", type: "mcq", options: ["أ) ينتج المصنع سلعة واحدة فقط.", "ب) يصاحب إنتاج منتج رئيسي إنتاج منتجات ثانوية يستحيل فصلها.", "ج) ترتفع أسعار الكهرباء.", "د) يشترك العمال في الأكل."], correctAnswer: "ب", explanation: "التكاليف المشتركة تكون في حالة الإنتاج المشترك."},
+            {id: 111, text: "تواجه طريقة 'تسعير التكلفة المتوسطة' صعوبة عند وجود تكاليف مشتركة بسبب:", type: "mcq", options: ["أ) صعوبة تحديد نصيب كل منتج من التكاليف الثابتة والمتغيرة بدقة.", "ب) سهولة الحسابات.", "ج) انعدام الطلب.", "د) تدخل الحكومة."], correctAnswer: "أ", explanation: "صعوبة توزيع التكاليف المشتركة على المنتجات المختلفة."},
+            {id: 112, text: "الشرط 'الكافي' لتحقيق التخصيص الأمثل للموارد في التسعير الحدي يتطلب:", type: "mcq", options: ["أ) أن تكون التكلفة الحدية تساوي السعر فقط.", "ب) أن تكون توزيعات الدخل والثروة مقبولة اجتماعياً، وألا توجد آثار خارجية مهملة.", "ج) أن يكون المشروع خاصاً.", "د) أن نحقق أقصى ربح."], correctAnswer: "ب", explanation: "التسعير الحدي شرط ضروري ولكنه ليس كافياً للكفاءة الاجتماعية."},
+            {id: 113, text: "إذا كانت 'صافي المنفعة الخارجية' سالبة (تكاليف خارجية مثل التلوث)، يجب أن يكون السعر:", type: "mcq", options: ["أ) أقل من التكلفة الحدية الخاصة.", "ب) أكبر من التكلفة الحدية الخاصة (ليعكس التكلفة الاجتماعية).", "ج) مساوياً للصفر.", "د) ثابتاً لا يتغير."], correctAnswer: "ب", explanation: "لتحقيق الكفاءة يجب تضمين التكاليف الخارجية في السعر."},
+            {id: 114, text: "في الشكل رقم (5)، عند تطبيق التسعير الحدي في حالة تناقص التكاليف، المساحة (أ ب ح س م) تمثل:", type: "mcq", options: ["أ) أقصى ربح.", "ب) قيمة الخسارة التي يتحملها المشروع.", "ج) فائض المستهلك.", "د) الإيراد الكلي."], correctAnswer: "ب", explanation: "تمثل الخسارة التي يجب تغطيتها."},
+            {id: 115, text: "لتمويل عجز المشروعات العامة (الناتج عن التسعير الحدي) دون التسبب في تضخم، يفضل استخدام:", type: "mcq", options: ["أ) الإصدار النقدي (طبع الأموال).", "ب) الضرائب.", "ج) الاقتراض من البنك المركزي.", "د) بيع أصول الدولة."], correctAnswer: "ب", explanation: "الضرائب أقل تأثيراً تضخمياً من خيارات التمويل الأخرى."},
+            {id: 116, text: "التمييز السعري من 'الدرجة الأولى' يفترض أن المحتكر:", type: "mcq", options: ["أ) يبيع بسعر موحد.", "ب) يستولي على كل 'فائض المستهلك' ببيع كل وحدة بأقصى سعر يقبله المستهلك.", "ج) يبيع بخسارة.", "د) لا يعرف رغبات المستهلكين."], correctAnswer: "ب", explanation: "الدرجة الأولى تمكن المحتكر من الاستيلاء على كل الفائض."},
+            {id: 117, text: "يعتبر نظام 'شرائح استهلاك الكهرباء' تطبيقاً عملياً لـ:", type: "mcq", options: ["أ) التمييز السعري من الدرجة الأولى.", "ب) التمييز السعري من الدرجة الثانية.", "ج) التمييز السعري من الدرجة الثالثة.", "د) التسعير الحدي البسيط."], correctAnswer: "ب", explanation: "الدرجة الثانية تعتمد على شرائح الكميات المستهلكة."},
+            {id: 118, text: "تقسيم الأسواق حسب 'مرونة الطلب' (مثل تذاكر مخفضة للطلبة) هو تمييز سعري من:", type: "mcq", options: ["أ) الدرجة الأولى.", "ب) الدرجة الثانية.", "ج) الدرجة الثالثة.", "د) الدرجة الرابعة."], correctAnswer: "ج", explanation: "الدرجة الثالثة تعتمد على تقسيم الأسواق حسب المرونة."},
+            {id: 119, text: "أحد أسباب فشل الرقابة على المشروعات العامة هو:", type: "mcq", options: ["أ) تحول الرقابة إلى مجرد إجراء شكلي في بعض المشروعات.", "ب) قوة شخصية المديرين.", "ج) كثرة الأرباح.", "د) وضوح الأهداف."], correctAnswer: "أ", explanation: "الرقابة الشكلية دون فعالية حقيقية."},
+            {id: 120, text: "تختلف تبعية المشروعات العامة في المنطقة، فمثلاً شركة 'سابك' في السعودية تتبع:", type: "mcq", options: ["أ) وزارة الصناعة.", "ب) مجلس الوزراء (نظراً لأهميتها).", "ج) القطاع الخاص.", "د) وزارة التعليم."], correctAnswer: "ب", explanation: "سابك تتبع مجلس الوزراء مباشرة لأهميتها الاستراتيجية."},
+            {id: 121, text: "التدخل الزائد من الجهات الرقابية في التفاصيل اليومية للمشروع يؤدي إلى:", type: "mcq", options: ["أ) زيادة الكفاءة.", "ب) إلغاء دور مجلس الإدارة والمدير المسؤول.", "ج) تحقيق أرباح خيالية.", "د) تحسين الجودة."], correctAnswer: "ب", explanation: "التدخل المفرط يشل الإدارة التنفيذية."},
+            {id: 122, text: "تقاس 'فعالية الرقابة' بـ:", type: "mcq", options: ["أ) عدد المخالفات التي تم رصدها.", "ب) قدرتها على توجيه المشروع لتحقيق أهدافه وتصحيح المسار.", "ج) كثرة التقارير الورقية.", "د) خوف الموظفين."], correctAnswer: "ب", explanation: "الرقابة الفعالة تركز على تحقيق الأهداف وليس تصيد الأخطاء."},
+            {id: 123, text: "الوضع الحالي لاختيار القيادات الإدارية يتميز بأنه:", type: "mcq", options: ["أ) يتم عبر أجهزة متخصصة.", "ب) يعتمد على الاجتهاد الشخصي للوزراء.", "ج) يعتمد على امتحانات تحريرية.", "د) يتم بالقرعة."], correctAnswer: "ب", explanation: "الاختيار يعتمد على العلاقات الشخصية والاجتهادات."},
+            {id: 124, text: "نظام الحوافز في المشروعات العامة يعتبر:", type: "mcq", options: ["أ) فعالاً جداً.", "ب) يفتقر للفعالية ولا يربط بين الأجر والنتائج.", "ج) أفضل من القطاع الخاص.", "د) يعتمد على العمولات فقط."], correctAnswer: "ب", explanation: "ضعف الربط بين الأداء والمكافأة."},
+            {id: 125, text: "من العوامل التي تجذب الخريجين للعمل في 'الإدارة العامة' (الوزارات) بدلاً من المشروعات:", type: "mcq", options: ["أ) صعوبة العمل.", "ب) السلطة والنفوذ والعمل السهل.", "ج) الرواتب المنخفضة.", "د) انعدام الأمان الوظيفي."], correctAnswer: "ب", explanation: "العمل الحكومي يوفر سلطة ونفوذاً واستقراراً."},
+            {id: 126, text: "'المشروع العام' الذي ينشأ بهدف تنويع مصادر الدخل القومي يواجه تحدي:", type: "mcq", options: ["أ) انعدام الموارد.", "ب) الحاجة لكوادر محلية مدربة لقيادته (توطين الوظائف).", "ج) عدم وجود سوق.", "د) سهولة الإدارة."], correctAnswer: "ب", explanation: "توطين الكفاءات تحدٍ رئيسي للمشروعات الاستراتيجية."},
+            {id: 127, text: "العقبة الرئيسية أمام 'تعبئة الكوادر الوطنية' هي:", type: "mcq", options: ["أ) كثرة عددهم.", "ب) سياسة التوظيف الحكومي التي تستقطبهم للأعمال المكتبية.", "ج) رغبتهم في العمل اليدوي.", "د) عدم وجود جامعات."], correctAnswer: "ب", explanation: "سياسات التوظيف التقليدية تجذب الكفاءات للوظائف المكتبية."},
+            {id: 128, text: "من شروط القيادة الإيجابية للمشروعات العامة:", type: "mcq", options: ["أ) تجنب اتخاذ القرارات.", "ب) القدرة على الدفاع عن مصلحة المشروع حتى في وجه المعارضة.", "ج) الموافقة على كل شيء.", "د) البحث عن المكسب الشخصي فقط."], correctAnswer: "ب", explanation: "الشجاعة والدفاع عن مصلحة المشروع صفات قيادية."},
+            {id: 129, text: "الاعتماد المستمر على 'الإعانات الحكومية' لتغطية عجز المرافق قد يخلق:", type: "mcq", options: ["أ) حافزاً لعدم الاهتمام بالكفاءة الإدارية.", "ب) فائضاً في الميزانية.", "ج) تحسناً في الخدمة.", "د) زيادة في الاستثمار."], correctAnswer: "أ", explanation: "الدعم المستمر يخلق اعتماداً ويقلل الحافز للكفاءة."},
+            {id: 130, text: "'العجز غير المقصود' في المرفق العام ينتج عن:", type: "mcq", options: ["أ) سياسة الدولة لدعم الأسعار.", "ب) فشل في تقدير الطلب (زيادة الطاقة عن الحاجة) أو انخفاض الكفاءة.", "ج) الكوارث الطبيعية.", "د) زيادة الضرائب."], correctAnswer: "ب", explanation: "العجز غير المقصود نتيجة أخطاء تخطيطية أو إدارية."},
+            
+            // الأسئلة 131-150 (اختيار متعدد)
+            {id: 131, text: "في التسعير بـ 'أقصى ربح'، يتحدد السعر بناءً على:", type: "mcq", options: ["أ) تقاطع العرض والطلب.", "ب) تقاطع الإيراد الحدي مع التكلفة الحدية.", "ج) أوامر الحكومة.", "د) رغبة المستهلكين."], correctAnswer: "ب", explanation: "قاعدة تعظيم الربح: MR = MC."},
+            {id: 132, text: "يعتبر التسعير بـ 'سعر التعادل' (AC Pricing) الأفضل إذا كنا نهدف لـ:", type: "mcq", options: ["أ) تعظيم أرباح الدولة.", "ب) الاستقلال المالي للمرفق وعدم الاعتماد على الإعانات.", "ج) تقليل الإنتاج.", "د) تشجيع الاحتكار."], correctAnswer: "ب", explanation: "سعر التعادل يحقق الاكتفاء الذاتي المالي."},
+            {id: 133, text: "يتميز منحنى متوسط التكلفة الثابتة (AFC) بأنه:", type: "mcq", options: ["أ) يتزايد مع زيادة الإنتاج.", "ب) يتناقص باستمرار مع زيادة الإنتاج.", "ج) يظل ثابتاً.", "د) يساوي صفراً."], correctAnswer: "ب", explanation: "التكلفة الثابتة تتوزع على عدد أكبر من الوحدات."},
+            {id: 134, text: "'الكفاءة الإنتاجية' للمرفق ترتبط بـ:", type: "mcq", options: ["أ) نسبة المخرجات إلى المدخلات.", "ب) حجم المبيعات فقط.", "ج) سعر البيع.", "د) عدد المباني."], correctAnswer: "أ", explanation: "الكفاءة الإنتاجية تقاس بنسبة المدخلات إلى المخرجات."},
+            {id: 135, text: "إذا كان الطلب على الخدمة 'غير مرن' (مثل المياه)، فإن رفع السعر:", type: "mcq", options: ["أ) يقلل الاستهلاك بشدة.", "ب) لا يؤثر كثيراً في الكمية المستهلكة (لذا فالسعر أداة ضعيفة للترشيد هنا).", "ج) يزيد الاستهلاك.", "د) يجعل الناس تتوقف عن الشرب."], correctAnswer: "ب", explanation: "الطلب غير المرن لا يتأثر كثيراً بتغير السعر."},
+            {id: 136, text: "تفضل الدولة استخدام 'الضرائب' لتمويل الخدمات العامة المجانية لأن الضرائب:", type: "mcq", options: ["أ) عبؤها تنازلي.", "ب) عبؤها تصاعدي (يدفع الأغنياء نسبة أكبر) مما يحقق العدالة.", "ج) لا يدفعها أحد.", "د) سهلة التهرب منها."], correctAnswer: "ب", explanation: "الضرائب التصاعدية تحقق عدالة في التمويل."},
+            {id: 137, text: "في الدول الاشتراكية، يتسم حجم المشروع العام الاستثماري بـ:", type: "mcq", options: ["أ) الضآلة.", "ب) الضخامة والسيطرة على الاقتصاد.", "ج) عدم الوجود.", "د) المنافسة الضعيفة."], correctAnswer: "ب", explanation: "في الاشتراكية، تهيمن المشروعات العامة على الاقتصاد."},
+            {id: 138, text: "المرافق العامة 'الإدارية' (مثل الدفاع) تمول عادة عن طريق:", type: "mcq", options: ["أ) رسوم مباشرة من المواطنين.", "ب) التبرعات.", "ج) الموازنة العامة (الضرائب).", "د) القروض الشخصية."], correctAnswer: "ج", explanation: "الخدمات الإدارية تمول من الموازنة العامة."},
+            {id: 139, text: "عندما يتمتع المشروع العام بـ 'وفورات داخلية' نتيجة كبر حجمه، فهذا يرجع إلى:", type: "mcq", options: ["أ) التخصص وتقسيم العمل.", "ب) انخفاض أسعار النقل في السوق.", "ج) دعم الدولة.", "د) الاحتكار."], correctAnswer: "أ", explanation: "الوفورات الداخلية ناتجة عن كفاءة داخلية في المشروع."},
+            {id: 140, text: "'الوفورات الخارجية' التي يحصل عليها المشروع ترجع إلى:", type: "mcq", options: ["أ) كفاءة العمال داخله.", "ب) وجوده في بيئة صناعية متكاملة (توفر خدمات النقل والصيانة).", "ج) الإدارة الجيدة.", "د) الآلات الحديثة."], correctAnswer: "ب", explanation: "الوفورات الخارجية ناتجة عن عوامل خارجية بيئية."},
+            
+            // الأسئلة 141-150 (صح وخطأ - الدفعة الثالثة)
+            {id: 141, text: "يرى الاتجاه الأول أن المرفق العام لا يشترط أن تديره الحكومة، بل يكفي أن يهدف للنفع العام.", type: "tf", correctAnswer: "خطأ", explanation: "الاتجاه الأول يشترط إدارة الحكومة أو أحد أشخاص القانون العام."},
+            {id: 142, text: "المنتجات 'العامة الصافية' (Pure Public Goods) تتسم بقابليتها للتجزئة.", type: "tf", correctAnswer: "خطأ", explanation: "غير قابلة للتجزئة (مثل الأمن)."},
+            {id: 143, text: "يمكن للقطاع الخاص إنتاج 'السلع العامة' بكفاءة مساوية للدولة دون أي تدخل.", type: "tf", correctAnswer: "خطأ", explanation: "يفشل السوق بسبب مشكلة 'الراكب المجاني' وعدم القدرة على الاستبعاد."},
+            {id: 144, text: "في صناعة المنتجات العامة، تمثل التكاليف الثابتة نسبة ضئيلة من إجمالي التكاليف.", type: "tf", correctAnswer: "خطأ", explanation: "تمثل نسبة ضخمة (كثافة رأسمالية)."},
+            {id: 145, text: "تقاس قوة المحتكر بالفرق بين السعر (الإيراد المتوسط) والتكلفة الحدية.", type: "tf", correctAnswer: "صح", explanation: "كلما زاد الفرق زادت القوة الاحتكارية."},
+            {id: 146, text: "إذا كان 'معامل مرونة النفقات الكلية' أقل من الواحد الصحيح، فهذا يعني تزايد التكاليف.", type: "tf", correctAnswer: "خطأ", explanation: "يعني تناقص التكاليف (تزايد غلة الحجم)."},
+            {id: 147, text: "التسعير بـ 'سعر التعادل' يضمن دائماً تحقيق الكفاءة الاقتصادية المثلى (التخصيص الأمثل).", type: "tf", correctAnswer: "خطأ", explanation: "يحقق التوازن المالي، لكنه لا يحقق الكفاءة المثلى التي يحققها التسعير الحدي."},
+            {id: 148, text: "تتسم معظم المرافق العامة بأن الطلب عليها ثابت ولا يتغير بتغير الوقت.", type: "tf", correctAnswer: "خطأ", explanation: "يتسم بالتقلب الشديد (فترات ذروة وركود)."},
+            {id: 149, text: "يُنصح بتقديم الخدمة مجاناً إذا كانت ذات نفع اجتماعي كبير جداً (مثل التطعيمات).", type: "tf", correctAnswer: "صح", explanation: "لتعظيم النفع الاجتماعي."},
+            {id: 150, text: "القيادات الإدارية للمشروعات العامة تتمتع حالياً باستقلال كامل في اتخاذ القرارات.", type: "tf", correctAnswer: "خطأ", explanation: "تعاني من التدخلات وتعدد الجهات الرقابية."},
+            
+            // الأسئلة 151-200 (مختلطة)
+            {id: 151, text: "يعتبر 'الأمن والدفاع' من السلع التي تخضع لمبدأ الاستبعاد.", type: "tf", correctAnswer: "خطأ", explanation: "سلع عامة لا تخضع للاستبعاد."},
+            {id: 152, text: "تتدخل الدولة في الاحتكار الطبيعي لحماية المستهلكين من المغالاة في الأسعار.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 153, text: "يمكن للمشروع العام أن يكون له شخصية اعتبارية مستقلة عن الحكومة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 154, text: "المنتجات العامة 'الاجتماعية' قابلة للتسويق في القطاع الخاص.", type: "tf", correctAnswer: "خطأ", explanation: "غير قابلة للتسويق لفشل نظام الثمن."},
+            {id: 155, text: "كلما زاد حجم الإنتاج في المرافق العامة، زادت التكلفة المتوسطة للوحدة.", type: "tf", correctAnswer: "خطأ", explanation: "انخفضت التكلفة (وفورات الحجم)."},
+            {id: 156, text: "منحنى الطلب الذي يواجهه المشروع في المنافسة الكاملة يكون 'لا نهائي المرونة'.", type: "tf", correctAnswer: "صح", explanation: "[شكل 2 ص 15]."},
+            {id: 157, text: "سعر التعادل يحقق التوازن المالي للمرفق ولكنه لا يحقق أقصى رفاهية اقتصادية.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 158, text: "'الضوضاء' تعتبر أثراً خارجياً موجباً يجب دعمه.", type: "tf", correctAnswer: "خطأ", explanation: "أثر خارجي سالب (تكلفة)."},
+            {id: 159, text: "التمييز السعري من الدرجة الثالثة يتطلب اختلاف مرونة الطلب بين الأسواق.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 160, text: "غياب الرقابة الفعالة يؤدي إلى انتشار النزعات الفردية لدى مديري المشروعات.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 161, text: "يمكن تخزين خدمات الكهرباء وبيعها في وقت لاحق بسهولة.", type: "tf", correctAnswer: "خطأ", explanation: "غير قابلة للتخزين."},
+            {id: 162, text: "الاستهلاك 'غير التنافسي' يعني أن تكلفة استهلاك فرد إضافي تساوي صفراً.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 163, text: "المرافق العامة 'الاقتصادية' تمول عادة من حصيلة مبيعاتها وخدماتها.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 164, text: "السياسة التسعيرية ليس لها أي دور في إعادة توزيع الدخل القومي.", type: "tf", correctAnswer: "خطأ", explanation: "لها دور عبر التسعير التمييزي والدعم."},
+            {id: 165, text: "إذا كان الطلب غير مرن، فإن رفع السعر يقلل الإيرادات الكلية.", type: "tf", correctAnswer: "خطأ", explanation: "يرفع الإيرادات (علاقة المرونة بالإيراد)."},
+            {id: 166, text: "'الربح العادي' يعتبر تكلفة اقتصادية يجب تغطيتها.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 167, text: "يؤدي التمييز السعري (الدرجة الأولى) إلى زيادة كمية المبيعات مقارنة بالاحتكار الموحد.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 168, text: "تعتمد كفاءة التشغيل على مدى استغلال المرفق للطاقة المتاحة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 169, text: "التدخل الحكومي لتغطية عجز المرافق قد يتم عن طريق الاقتراض العام.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 170, text: "لا توجد علاقة بين حجم الطاقات الفائضة وكفاءة تخصيص الموارد.", type: "tf", correctAnswer: "خطأ", explanation: "كلما زادت الطاقات الفائضة ابتعدنا عن التخصيص الكفء."},
+            {id: 171, text: "التعليم والصحة من المنتجات التي تنتجها الدولة فقط ولا يمكن للقطاع الخاص إنتاجها.", type: "tf", correctAnswer: "خطأ", explanation: "منتجات جديرة بالإشباع يمكن للقطاع الخاص إنتاجها."},
+            {id: 172, text: "منحنى التكلفة الحدية يقطع منحنى التكلفة المتوسطة عند أدنى نقطة له.", type: "tf", correctAnswer: "صح", explanation: "(قاعدة اقتصادية)."},
+            {id: 173, text: "في الأجل الطويل، تصبح جميع التكاليف متغيرة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 174, text: "سياسة 'التسعير المزدوج' تطبق بكثرة في اشتراكات الهواتف والنوادي.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 175, text: "لا يجب أن يتدخل المشروع العام في المنافسة مع القطاع الخاص أبداً.", type: "tf", correctAnswer: "خطأ", explanation: "قد ينافسه في بعض المجالات."},
+            {id: 176, text: "تعتبر 'العدالة الاجتماعية' أحد مبررات تقديم الخدمة بسعر أقل من التكلفة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 177, text: "الفائض المالي للمشروع العام يجب أن يذهب دائماً للموازنة العامة ولا يعاد استثماره.", type: "tf", correctAnswer: "خطأ", explanation: "يمكن استخدامه في تحسين الخدمة والإحلال."},
+            {id: 178, text: "تقييم أداء المشروعات العامة يعتمد فقط على حجم الأرباح المحققة.", type: "tf", correctAnswer: "خطأ", explanation: "يعتمد على تحقيق الأهداف الاقتصادية والاجتماعية أيضاً."},
+            {id: 179, text: "التعيين في المناصب القيادية بالمشروعات العامة يخضع لمعايير الكفاءة والخبرة بصرامة.", type: "tf", correctAnswer: "خطأ", explanation: "يتأثر بالعلاقات الشخصية والمجاملات."},
+            {id: 180, text: "'سابك' في السعودية تتبع وزارة الصناعة مباشرة.", type: "tf", correctAnswer: "خطأ", explanation: "تتبع مجلس الوزراء لأهميتها."},
+            {id: 181, text: "الاستهلاك التنافسي يعني أن زيادة استهلاك فرد تقلل من المتاح للآخرين.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 182, text: "المرفق العام 'الإداري' يدار بعقلية تجارية بحتة.", type: "tf", correctAnswer: "خطأ", explanation: "يدار باعتبارات تنظيمية وإدارية."},
+            {id: 183, text: "فشل السوق يعني عدم قدرة آليات العرض والطلب على تخصيص الموارد بكفاءة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 184, text: "السلع العامة البحتة تمول عادة من الرسوم المباشرة من المستخدمين.", type: "tf", correctAnswer: "خطأ", explanation: "تمول من الضرائب لعدم القدرة على الاستبعاد."},
+            {id: 185, text: "منحنى متوسط التكلفة الثابتة يتناقص باستمرار مع زيادة الإنتاج.", type: "tf", correctAnswer: "صح", explanation: "لأن التكلفة الثابتة تتوزع على عدد أكبر من الوحدات."},
+                        {id: 186, text: "'وفورات الحجم' تعني زيادة التكاليف مع زيادة حجم الإنتاج.", type: "tf", correctAnswer: "خطأ", explanation: "تعني تناقص التكاليف."},
+            {id: 187, text: "الاحتكار الطبيعي يجعل وجود شركة واحدة أكثر كفاءة من وجود شركتين.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 188, text: "يمكن استخدام سياسة التسعير للحد من التلوث البيئي.", type: "tf", correctAnswer: "صح", explanation: "عبر فرض رسوم تعكس التكلفة الخارجية."},
+            {id: 189, text: "الدعم التبادلي يعني استخدام أرباح قطاع معين لتغطية خسائر قطاع آخر داخل المرفق.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 190, text: "التسعير الحدي في حالة تزايد التكاليف يؤدي إلى فائض مالي.", type: "tf", correctAnswer: "صح", explanation: "[شكل 6 ص 19]."},
+            {id: 191, text: "يجب أن يكون هناك توافق بين صلاحيات مدير المشروع ومسؤولياته.", type: "tf", correctAnswer: "صح", explanation: "(مبدأ إداري أساسي أشار له النص في مشاكل الرقابة)."},
+            {id: 192, text: "قوى الجذب في القطاع الخاص تتمثل في الأمان الوظيفي.", type: "tf", correctAnswer: "خطأ", explanation: "تتمثل في الكسب السريع."},
+            {id: 193, text: "القيادة 'بالانتماء العائلي' ما زالت سائدة في اختيار مديري المشروعات العامة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 194, text: "مشروعات البنية التحتية تتميز بانخفاض المخاطرة.", type: "tf", correctAnswer: "خطأ", explanation: "مخاطرة عالية لطول فترة الاسترداد."},
+            {id: 195, text: "'التسعير الموسمي' يعتبر شكلاً من أشكال التمييز السعري.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 196, text: "يمكن للمشروع العام أن يعمل بدون أي رقابة حكومية نهائياً.", type: "tf", correctAnswer: "خطأ", explanation: "لا بد من رقابة لضمان المصلحة العامة."},
+            {id: 197, text: "خصخصة الإدارة تعني نقل الملكية للقطاع الخاص.", type: "tf", correctAnswer: "خطأ", explanation: "تعني نقل الإدارة فقط مع بقاء الملكية للدولة (ورد ضمناً في تعريف الإدارة المختلطة)."},
+            {id: 198, text: "السلع 'شبه العامة' تجمع بين خصائص السلع العامة والخاصة.", type: "tf", correctAnswer: "صح", explanation: "."},
+            {id: 199, text: "المرونة السعرية للطلب تقيس استجابة الكمية المطلوبة للتغير في السعر.", type: "tf", correctAnswer: "صح", explanation: "(مفهوم اقتصادي أساسي)."},
+            {id: 200, text: "زيادة الضرائب لتمويل المرافق العامة قد تؤثر سلباً على الحوافز الاقتصادية للأفراد.", type: "tf", correctAnswer: "صح", explanation: "(من الآثار الاقتصادية للتمويل الضريبي)."}
+        ];
+
+        // حالة التطبيق
+        let currentQuestionIndex = 0;
+        let userAnswers = Array(allQuestions.length).fill(null);
+        let score = {
+            correct: 0,
+            wrong: 0
+        };
+
+        // عناصر DOM
+        const questionTextEl = document.getElementById('question-text');
+        const questionNumberEl = document.getElementById('question-number');
+        const optionsContainerEl = document.getElementById('options-container');
+        const explanationContainerEl = document.getElementById('explanation-container');
+        const explanationTextEl = document.getElementById('explanation-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const checkBtn = document.getElementById('check-btn');
+        const currentQuestionEl = document.getElementById('current-question');
+        const correctCountEl = document.getElementById('correct-count');
+        const wrongCountEl = document.getElementById('wrong-count');
+        const progressFillEl = document.getElementById('progress-fill');
+        const resultContainerEl = document.getElementById('result-container');
+        const finalScoreEl = document.getElementById('final-score');
+        const finalCorrectEl = document.getElementById('final-correct');
+        const finalWrongEl = document.getElementById('final-wrong');
+        const finalPercentageEl = document.getElementById('final-percentage');
+        const resultMessageEl = document.getElementById('result-message');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // تهيئة التطبيق
+        function init() {
+            loadQuestion(currentQuestionIndex);
+            updateProgress();
+            updateStats();
+        }
+
+        // تحميل السؤال
+        function loadQuestion(index) {
+            const question = allQuestions[index];
+            
+            // تحديث رقم السؤال
+            questionNumberEl.textContent = `السؤال رقم ${question.id}`;
+            currentQuestionEl.textContent = `سؤال ${index + 1} من ${allQuestions.length}`;
+            
+            // عرض نص السؤال
+            questionTextEl.textContent = question.text;
+            
+            // مسح الخيارات السابقة
+            optionsContainerEl.innerHTML = '';
+            
+            // إضافة الخيارات حسب نوع السؤال
+            if (question.type === 'tf') {
+                // أسئلة صح/خطأ
+                optionsContainerEl.classList.add('true-false-options');
+                
+                const trueOption = document.createElement('div');
+                trueOption.className = 'option';
+                trueOption.innerHTML = `
+                    <div class="option-letter">ص</div>
+                    <div class="option-text">صح</div>
+                `;
+                trueOption.addEventListener('click', () => selectOption('صح'));
+                
+                const falseOption = document.createElement('div');
+                falseOption.className = 'option';
+                falseOption.innerHTML = `
+                    <div class="option-letter">خ</div>
+                    <div class="option-text">خطأ</div>
+                `;
+                falseOption.addEventListener('click', () => selectOption('خطأ'));
+                
+                optionsContainerEl.appendChild(trueOption);
+                optionsContainerEl.appendChild(falseOption);
+            } else {
+                // أسئلة متعددة الخيارات
+                optionsContainerEl.classList.remove('true-false-options');
+                optionsContainerEl.classList.add('mcq-options');
+                
+                const options = ['أ', 'ب', 'ج', 'د'];
+                options.forEach((letter, idx) => {
+                    if (question.options && question.options[idx]) {
+                        const optionEl = document.createElement('div');
+                        optionEl.className = 'option';
+                        optionEl.innerHTML = `
+                            <div class="option-letter">${letter}</div>
+                            <div class="option-text">${question.options[idx]}</div>
+                        `;
+                        optionEl.addEventListener('click', () => selectOption(letter));
+                        optionsContainerEl.appendChild(optionEl);
+                    }
+                });
+            }
+            
+            // إذا كان المستخدم قد أجاب على هذا السؤال مسبقاً
+            if (userAnswers[index] !== null) {
+                highlightSelectedOption(userAnswers[index]);
+                
+                // إذا تم التحقق من الإجابة، عرض التصحيح
+                if (userAnswers[index].checked) {
+                    showAnswerFeedback(index);
+                    checkBtn.disabled = true;
+                } else {
+                    explanationContainerEl.style.display = 'none';
+                    checkBtn.disabled = false;
+                }
+            } else {
+                explanationContainerEl.style.display = 'none';
+                checkBtn.disabled = true;
+            }
+            
+            // تحديث حالة الأزرار
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === allQuestions.length - 1;
+            
+            // تحديث شريط التقدم
+            updateProgress();
+        }
+
+        // اختيار خيار
+        function selectOption(answer) {
+            const options = document.querySelectorAll('.option');
+            
+            // إزالة التحديد من جميع الخيارات
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // تحديد الخيار المختار
+            const selectedOption = Array.from(options).find(option => {
+                if (allQuestions[currentQuestionIndex].type === 'tf') {
+                    return option.querySelector('.option-text').textContent === answer;
+                } else {
+                    return option.querySelector('.option-letter').textContent === answer;
+                }
+            });
+            
+            if (selectedOption) {
+                selectedOption.classList.add('selected');
+            }
+            
+            // حفظ الإجابة
+            userAnswers[currentQuestionIndex] = {
+                answer: answer,
+                checked: false
+            };
+            
+            // تفعيل زر التحقق
+            checkBtn.disabled = false;
+        }
+
+        // تمييز الخيار المحدد
+        function highlightSelectedOption(userAnswer) {
+            const options = document.querySelectorAll('.option');
+            const answerValue = userAnswer.answer;
+            
+            options.forEach(option => {
+                option.classList.remove('selected');
+                
+                let optionValue;
+                if (allQuestions[currentQuestionIndex].type === 'tf') {
+                    optionValue = option.querySelector('.option-text').textContent;
+                } else {
+                    optionValue = option.querySelector('.option-letter').textContent;
+                }
+                
+                if (optionValue === answerValue) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        // التحقق من الإجابة
+        function checkAnswer() {
+            const question = allQuestions[currentQuestionIndex];
+            const userAnswer = userAnswers[currentQuestionIndex];
+            
+            if (!userAnswer) return;
+            
+            // تحديث حالة الإجابة إلى "تم التحقق"
+            userAnswer.checked = true;
+            userAnswer.isCorrect = userAnswer.answer === question.correctAnswer;
+            
+            // تحديث النتيجة
+            if (userAnswer.isCorrect) {
+                score.correct++;
+            } else {
+                score.wrong++;
+            }
+            
+            // عرض التصحيح
+            showAnswerFeedback(currentQuestionIndex);
+            
+            // تعطيل زر التحقق
+            checkBtn.disabled = true;
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            // إذا كان هذا آخر سؤال، عرض النتيجة بعد 2 ثانية
+            if (currentQuestionIndex === allQuestions.length - 1) {
+                setTimeout(showResults, 2000);
+            }
+        }
+
+        // عرض التصحيح والتعليل
+        function showAnswerFeedback(index) {
+            const question = allQuestions[index];
+            const userAnswer = userAnswers[index];
+            
+            // عرض حاوية التعليل
+            explanationContainerEl.style.display = 'block';
+            
+            // تحديث نص التعليل
+            explanationTextEl.textContent = question.explanation;
+            
+            // تلوين التعليل حسب صحة الإجابة
+            if (userAnswer.isCorrect) {
+                explanationTextEl.className = 'explanation-text correct-explanation';
+            } else {
+                explanationTextEl.className = 'explanation-text wrong-explanation';
+            }
+            
+            // تمييز الخيارات باللون المناسب
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'wrong');
+                
+                let optionValue;
+                if (question.type === 'tf') {
+                    optionValue = option.querySelector('.option-text').textContent;
+                } else {
+                    optionValue = option.querySelector('.option-letter').textContent;
+                }
+                
+                if (optionValue === question.correctAnswer) {
+                    option.classList.add('correct');
+                } else if (optionValue === userAnswer.answer && !userAnswer.isCorrect) {
+                    option.classList.add('wrong');
+                }
+            });
+        }
+
+        // تحديث شريط التقدم
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / allQuestions.length) * 100;
+            progressFillEl.style.width = `${progress}%`;
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            correctCountEl.textContent = `${score.correct} صحيح`;
+            wrongCountEl.textContent = `${score.wrong} خطأ`;
+        }
+
+        // الانتقال إلى السؤال التالي
+        function nextQuestion() {
+            if (currentQuestionIndex < allQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        // الانتقال إلى السؤال السابق
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        // عرض النتائج النهائية
+        function showResults() {
+            const totalQuestions = allQuestions.length;
+            const correctAnswers = score.correct;
+            const wrongAnswers = score.wrong;
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // تحديث عناصر النتيجة
+            finalScoreEl.textContent = `${percentage}%`;
+            finalCorrectEl.textContent = correctAnswers;
+            finalWrongEl.textContent = wrongAnswers;
+            finalPercentageEl.textContent = `${percentage}%`;
+            
+            // تحديد الرسالة المناسبة
+            let message = "";
+            if (percentage >= 90) {
+                message = "ممتاز! أداء رائع. لديك فهم ممتاز لمبادئ المشروعات العامة.";
+            } else if (percentage >= 80) {
+                message = "جيد جداً! لديك فهم قوي للموضوع.";
+            } else if (percentage >= 70) {
+                message = "جيد! يمكنك مراجعة بعض النقاط لتحسين أدائك.";
+            } else if (percentage >= 60) {
+                message = "مقبول. تحتاج لمراجعة المادة الدراسية.";
+            } else {
+                message = "يجب عليك إعادة دراسة المادة بشكل متعمق.";
+            }
+            
+            resultMessageEl.textContent = message;
+            
+            // إخفاء واجهة الأسئلة وإظهار النتائج
+            document.querySelector('.question-container').style.display = 'none';
+            document.querySelector('.explanation-container').style.display = 'none';
+            document.querySelector('.controls').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            resultContainerEl.style.display = 'block';
+        }
+
+        // إعادة تعيين الاختبار
+        function restartTest() {
+            // إعادة تعيين جميع المتغيرات
+            currentQuestionIndex = 0;
+            userAnswers = Array(allQuestions.length).fill(null);
+            score = {
+                correct: 0,
+                wrong: 0
+            };
+            
+            // إعادة عرض واجهة الأسئلة
+            document.querySelector('.question-container').style.display = 'flex';
+            document.querySelector('.explanation-container').style.display = 'none';
+            document.querySelector('.controls').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'flex';
+            resultContainerEl.style.display = 'none';
+            
+            // إعادة التحميل
+            loadQuestion(currentQuestionIndex);
+            updateStats();
+        }
+
+        // إضافة المستمعين للأحداث
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        checkBtn.addEventListener('click', checkAnswer);
+        restartBtn.addEventListener('click', restartTest);
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
